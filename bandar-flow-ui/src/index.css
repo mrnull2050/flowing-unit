@@ -1,0 +1,13 @@
+/* src/index.css */
+@font-face {
+  font-family: IranSence;
+  src: url(../public/Fonts/IRANSANSMEDIUM.TTF);
+}
+body {
+  margin: 0;
+  font-family: IranSence;
+  background-color: #f0f0f0;
+}
+input, button {
+  font-family: inherit;
+}

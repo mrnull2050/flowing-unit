@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MANAGEMENT
+  MARKETING
+  LEGAL
+  FINANCE
+  EXECUTION
+  APPLICANT
+}
+
+enum WorkflowStatus {
+  IN_PROGRESS
+  REJECTED
+  COMPLETED
+  ARCHIVED
+}
+
+enum StepStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SKIPPED
+}
+
+model User {
+  id        Int             @id @default(autoincrement())
+  username  String          @unique
+  password  String
+  role      Role
+  createdAt DateTime        @default(now())
+  reports   ReportVersion[] @relation("UserReports")
+}
+
+model Workflow {
+  id        Int            @id @default(autoincrement())
+  title     String
+  applicant String?
+  status    WorkflowStatus @default(IN_PROGRESS)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  steps     Step[]
+}
+
+model Step {
+  id         Int             @id @default(autoincrement())
+  workflow   Workflow        @relation(fields: [workflowId], references: [id])
+  workflowId Int
+  name       String
+  unitRole   Role
+  ord        Int
+  status     StepStatus      @default(PENDING)
+  reports    ReportVersion[]
+  createdAt  DateTime        @default(now())
+}
+
+model ReportVersion {
+  id        Int      @id @default(autoincrement())
+  step      Step     @relation(fields: [stepId], references: [id])
+  stepId    Int
+  author    User     @relation("UserReports", fields: [authorId], references: [id])
+  authorId  Int
+  content   String
+  fileUrl   String?
+  version   Int
+  createdAt DateTime @default(now())
+}
