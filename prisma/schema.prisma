@@ -15,6 +15,8 @@ enum Role {
   FINANCE
   EXECUTION
   APPLICANT
+  USER_AFFAIRS   // 🆕 اضافه شد: امور کاربران
+  MAINTENANCE    // 🆕 اضافه شد: تعمیر و نگهداری
 }
 
 enum WorkflowStatus {
@@ -29,6 +31,7 @@ enum StepStatus {
   APPROVED
   REJECTED
   SKIPPED
+  CONDITIONALLY_APPROVED
 }
 
 model User {
@@ -38,16 +41,20 @@ model User {
   role      Role
   createdAt DateTime        @default(now())
   reports   ReportVersion[] @relation("UserReports")
+    approvedSteps Step[]          @relation("ApprovedSteps")
+  rejectedSteps Step[]          @relation("RejectedSteps")
 }
 
 model Workflow {
-  id        Int            @id @default(autoincrement())
-  title     String
-  applicant String?
-  status    WorkflowStatus @default(IN_PROGRESS)
-  createdAt DateTime       @default(now())
-  updatedAt DateTime       @updatedAt
-  steps     Step[]
+  id            Int      @id @default(autoincrement())
+  title         String
+  applicant     String   // کاربر داخلی (username)
+  applicantName String? 
+  category      String?  // <--- 🆕 اضافه کردن فیلد دسته بندی برند
+  createdAt     DateTime @default(now())
+  status        String   @default("PENDING")
+
+  steps         Step[]
 }
 
 model Step {
@@ -60,6 +67,12 @@ model Step {
   status     StepStatus      @default(PENDING)
   reports    ReportVersion[]
   createdAt  DateTime        @default(now())
+    approvedBy Int?
+  approver   User?           @relation("ApprovedSteps", fields: [approvedBy], references: [id])
+  
+  rejectedBy Int?
+  rejecter   User?           @relation("RejectedSteps", fields: [rejectedBy], references: [id])
+
 }
 
 model ReportVersion {
