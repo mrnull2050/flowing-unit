@@ -1,14 +1,14 @@
-// App.jsx
+// App.jsx - نسخه درست و نهایی
 import { useState } from 'react';
 import Login from './Pages/Login';
-import Dashboard from './Pages/Dashboard';
+import Panel from './Pages/panel';  // اینو اضافه کن
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || null);
 
   if (!token) return <Login setToken={setToken} />;
 
-  return <Dashboard token={token} setToken={setToken} />;
+  return <Panel token={token} setToken={setToken} />;
 }
 
 export default App;

@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+:root {
+  /* پالت رنگی لوکس و مینیمال */
+  --bg-main: #f8fafc;
+  --surface: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  
+  /* رنگ‌های وضعیت تعادلی */
+  --color-approved: #10b981;
+  --color-conditional: #f59e0b;
+  --color-rejected: #ef4444;
+  --color-pending: #94a3b8;
+
+  /* پس‌زمینه‌های ملایم برای کارت‌ها */
+  --bg-approved-light: #f0fdf4;
+  --bg-conditional-light: #fffbeb;
+  --bg-rejected-light: #fef2f2;
+  --bg-pending-light: #ffffff;
+
+  /* ساختار و سایه‌ها */
+  --radius-custom: 14px;
+  --shadow-smooth: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 10px 25px rgba(15, 23, 42, 0.08);
+  --transition-fast: all 0.25s ease;
+}
+
+* { 
+  box-sizing: border-box; 
+}
+
+.page {
+  font-family: 'Vazirmatn', sans-serif;
+  direction: rtl;
+  background: var(--bg-main);
+  min-height: 100vh;
+  padding: 40px 20px;
+  line-height: 1.7;
+}
+
+/* ساختار لودینگ و اورلی فوق مدرن */
+.loading {
+  text-align: center;
+  padding: 100px;
+  font-size: 18px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e2e8f0;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { 
+  to { transform: rotate(360deg); } 
+}
+
+/* 👑 پنل تصمیم‌گیری نهایی مدیریت (لوکس و ابلاغی) */
+.management-zone {
+  box-shadow: var(--shadow-smooth) !important;
+  transition: var(--transition-fast);
+}
+.management-zone:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover) !important;
+}
+
+/* 📊 بخش هدر اصلی یکپارچه */
+.header {
+  background: var(--surface);
+  padding: 32px 40px;
+  border-radius: var(--radius-custom);
+  box-shadow: var(--shadow-smooth);
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  border: 1px solid #f1f5f9;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.meta {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+}
+
+.progress-container {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: var(--radius-custom);
+  border: 1px solid #e2e8f0;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.progress-bar {
+  width: 100% !important; /* تبدیل به عرض پویا و منعطف */
+  min-width: 220px;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.percent {
+  font-size: 12px !important;
+  font-weight: 700;
+}
+
+/* 🌀 شبکه نمایش گام‌ها */
+.steps {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+
+/* 📦 استایل پایه هر باکس مرحله با انحنا و انیمیشن شیک */
+.step {
+  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-custom);
+  padding: 24px;
+  margin-bottom: 0; /* مدیریت فاصله با گرید سیستم */
+  transition: var(--transition-fast);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  
+  /* خط بالای پیش‌فرض شما */
+  border-top: 4px solid var(--color-pending); 
+  box-shadow: var(--shadow-smooth);
+}
+
+.step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ✨ اعمال پالت رنگی داینامیک روی پس‌زمینه و حاشیه‌ها بر اساس وضعیت گام */
+.step.border-approved {
+  border-top: 4px solid var(--color-approved);
+  background-color: var(--bg-approved-light);
+  border-bottom: 1px solid #bbf7d0;
+}
+
+.step.border-conditional {
+  border-top: 4px solid var(--color-conditional);
+  background-color: var(--bg-conditional-light);
+  border-bottom: 1px solid #fef3c7;
+}
+
+.step.border-rejected {
+  border-top: 4px solid var(--color-rejected);
+  background-color: var(--bg-rejected-light);
+  border-bottom: 1px solid #fecaca;
+}
+
+/* هدر داخلی کارت */
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: nowrap; /* جلوگیری از بهم ریختگی تگ‌ها */
+}
+
+.number {
+  background: var(--text-main);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(30, 41, 59, 0.2);
+}
+
+.step h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main);
+  flex: 1;
+  line-height: 1.5;
+}
+
+.role {
+  background: rgba(59, 130, 246, 0.08);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status {
+  font-size: 13px;
+  margin: 12px 0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+/* 💬 بخش سوابق گزارشات و کامنت‌ها (مشابه لاگ چت) */
+.reports {
+  margin: 16px 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(226, 232, 240, 0.6);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.report {
+  background: rgba(255, 255, 255, 0.65);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.01);
+}
+.report:last-child {
+  margin-bottom: 0;
+}
+
+.report small {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* 📝 فیلد افزودن نظر اداری */
+.add-report {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 4px 0;
+  margin-top: auto; /* چسبیدن فرم به انتهای کارت در کارت‌های کوتاه بلند */
+}
+
+.add-report input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  background: #f8fafc;
+  transition: var(--transition-fast);
+}
+
+.add-report input:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.add-report button {
+  padding: 0 16px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.add-report button:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* 🔘 دکمه‌های ۳ گانه عملیاتی تحت و فلت */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.actions button {
+  flex: 1;
+  padding: 10px 4px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.approve {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+}
+.approve:hover {
+  background: #bbf7d0 !important;
+  transform: translateY(-1px);
+}
+
+/* دکمه اختصاصی استایل موافقت مشروط زرد ملایم */
+.conditional-btn {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+}
+.conditional-btn:hover {
+  background: #fde68a !important;
+  transform: translateY(-1px);
+}
+
+.reject {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+.reject:hover {
+  background: #fecaca !important;
+  transform: translateY(-1px);
+}
